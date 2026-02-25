@@ -176,7 +176,7 @@ def add_transaction():
     data = request.json or {}
 
     # Validate required fields
-    for field in ["company", "amount", "reason", "type"]:
+    for field in ["company", "amount", "type"]:
         if not data.get(field):
             return jsonify({"error": f"Missing field: {field}"}), 400
 
@@ -207,7 +207,7 @@ def add_transaction():
                 data["company"].strip(),
                 amount,
                 data.get("category", "Uncategorized"),
-                data["reason"].strip(),
+                data.get("reason", "").strip(),
                 tx_date,
                 data.get("frequency"),
                 data.get("next_due"),
