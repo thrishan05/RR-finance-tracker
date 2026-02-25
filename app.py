@@ -448,17 +448,22 @@ def autopay_scheduler():
         time.sleep(60)
 
 
-# ── Start ──────────────────────────────────────────────────────
+# ── Startup (runs for both gunicorn and python app.py) ──────────────
+if not os.environ.get("SCHEDULER_STARTED"):
+    os.environ["SCHEDULER_STARTED"] = "1"
+    try:
+        init_db()
+        t = threading.Thread(target=autopay_scheduler, daemon=True)
+        t.start()
+        print("  ↻  Auto-Pay Scheduler started")
+    except Exception as e:
+        print(f"  ✗  Startup error: {e}")
+
+
+# ── Local dev entry point ─────────────────────────────────
 if __name__ == "__main__":
     print("\n  ══════════════════════════════════════")
     print("    EXORA — Corporate Finance Tracker   ")
     print("  ══════════════════════════════════════")
-    print(f"  Database : {DB_CONFIG['dbname']} @ {DB_CONFIG['host']}:{DB_CONFIG['port']}")
-    init_db()
-
-    # Start background auto-pay scheduler (daemon so it dies with the app)
-    t = threading.Thread(target=autopay_scheduler, daemon=True)
-    t.start()
-    print("  Auto-Pay : Scheduler running (60s interval)")
     print("  Server   : http://localhost:5000\n")
     app.run(debug=True, port=5000, use_reloader=False)
