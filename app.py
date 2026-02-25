@@ -15,11 +15,19 @@ import threading
 import webbrowser
 import psycopg2
 import psycopg2.extras
-from flask import Flask, request, jsonify, send_from_directory, session, redirect
+from flask import Flask, request, jsonify, send_from_directory, session, redirect, make_response
 
 app = Flask(__name__, static_folder=".", static_url_path="")
 # Use a random key so every time you restart the server, it forces the login page to appear first
-app.secret_key = os.getenv("SECRET_KEY", os.urandom(24))
+app.secret_key = os.getenv("SECRET_KEY") or os.urandom(24)
+
+# ── Prevent browsers from caching old redirects ─────────
+@app.after_request
+def add_header(r):
+    r.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
+    r.headers["Pragma"] = "no-cache"
+    r.headers["Expires"] = "0"
+    return r
 
 # Admin credentials (set via env vars in production)
 
