@@ -221,7 +221,7 @@ body::before {
 .cat-bar-fill { height: 4px; background: linear-gradient(90deg, var(--gold), var(--gold-l)); border-radius: 2px; transition: width 0.6s ease; }
 
 /* ── FORM SECTION ────────────────────────────────────────────── */
-.form-wrap { max-width: 780px; }
+.form-wrap { max-width: 780px; margin: 0 auto; }
 .form-card {
   background: var(--navy2); border: 1px solid var(--border);
   border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
