@@ -351,7 +351,7 @@ const SIGN = { in: "+", out: "−", auto: "−" };
 const TYPE_NAME = { in: "Inflow", out: "Outflow", auto: "Auto" };
 
 function fmt(n) {
-  return "$" + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return "₹" + Math.abs(n).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 function fmtDate(d) {
