@@ -145,12 +145,11 @@ async function submitTransaction() {
 
   if (!co) return showToast("Please enter a company or entity name.", "err");
   if (!amt || amt <= 0) return showToast("Please enter a valid amount.", "err");
-  if (!reason) return showToast("Please provide a reason or description.", "err");
 
   const btn = document.querySelector(".btn-gold");
   btn.disabled = true;
 
-  const payload = { type: curType, company: co, amount: amt, category: cat || "Uncategorized", reason, date };
+  const payload = { type: curType, company: co, amount: amt, category: cat || "Uncategorized", reason: reason || "", date };
   if (curType === "auto") { payload.frequency = freq; payload.next_due = next; }
 
   const result = await apiFetch("/api/transactions", {
