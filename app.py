@@ -14,12 +14,14 @@ import datetime
 import threading
 import psycopg2
 import psycopg2.extras
-from flask import Flask, request, jsonify, send_from_directory, session, redirect, url_for
+from flask import Flask, request, jsonify, send_from_directory, session, redirect
 
 app = Flask(__name__, static_folder=".", static_url_path="")
-app.secret_key = os.getenv("SECRET_KEY", "exora-super-secret-2026")
+# Use a random key so every time you restart the server, it forces the login page to appear first
+app.secret_key = os.getenv("SECRET_KEY", os.urandom(24))
 
 # Admin credentials (set via env vars in production)
+
 ADMIN_USER = os.getenv("ADMIN_USERNAME", "admin")
 ADMIN_PASS = os.getenv("ADMIN_PASSWORD", "Exora@2026")
 
@@ -84,14 +86,23 @@ def init_db():
         conn.close()
 
 
-# ── Login page ─────────────────────────────────────────────
-@app.route("/login")
+# ── Pages ─────────────────────────────────────────────
+@app.route("/")
 def login_page():
+    # If already logged in, skip to dashboard
     if session.get("logged_in"):
-        return redirect("/")
+        return redirect("/dashboard")
     return send_from_directory(".", "login.html")
 
 
+@app.route("/dashboard")
+def index():
+    if not session.get("logged_in"):
+        return redirect("/")
+    return send_from_directory(".", "index.html")
+
+
+# ── API ────────────────────────────────────────────────────
 @app.route("/api/login", methods=["POST"])
 def api_login():
     data = request.json or {}
@@ -106,14 +117,6 @@ def api_login():
 def api_logout():
     session.clear()
     return jsonify({"success": True})
-
-
-# ── Frontend (protected) ────────────────────────────────────
-@app.route("/")
-def index():
-    if not session.get("logged_in"):
-        return redirect("/login")
-    return send_from_directory(".", "index.html")
 
 
 # ── API: GET all transactions ──────────────────────────────────

@@ -91,7 +91,7 @@ async function refresh() {
 
 async function doLogout() {
   await fetch("/api/logout", { method: "POST" });
-  window.location.href = "/login";
+  window.location.href = "/";
 }
 
 async function loadCompanies() {
