@@ -14,9 +14,14 @@ import datetime
 import threading
 import psycopg2
 import psycopg2.extras
-from flask import Flask, request, jsonify, send_from_directory
+from flask import Flask, request, jsonify, send_from_directory, session, redirect, url_for
 
 app = Flask(__name__, static_folder=".", static_url_path="")
+app.secret_key = os.getenv("SECRET_KEY", "exora-super-secret-2026")
+
+# Admin credentials (set via env vars in production)
+ADMIN_USER = os.getenv("ADMIN_USERNAME", "admin")
+ADMIN_PASS = os.getenv("ADMIN_PASSWORD", "Exora@2026")
 
 # ── Database Config ────────────────────────────────────────────
 DATABASE_URL = os.getenv("DATABASE_URL")   # Render provides this automatically
@@ -79,9 +84,35 @@ def init_db():
         conn.close()
 
 
-# ── Frontend ───────────────────────────────────────────────────
+# ── Login page ─────────────────────────────────────────────
+@app.route("/login")
+def login_page():
+    if session.get("logged_in"):
+        return redirect("/")
+    return send_from_directory(".", "login.html")
+
+
+@app.route("/api/login", methods=["POST"])
+def api_login():
+    data = request.json or {}
+    if data.get("username") == ADMIN_USER and data.get("password") == ADMIN_PASS:
+        session["logged_in"] = True
+        session["username"] = ADMIN_USER
+        return jsonify({"success": True})
+    return jsonify({"success": False, "error": "Invalid credentials"}), 401
+
+
+@app.route("/api/logout", methods=["POST"])
+def api_logout():
+    session.clear()
+    return jsonify({"success": True})
+
+
+# ── Frontend (protected) ────────────────────────────────────
 @app.route("/")
 def index():
+    if not session.get("logged_in"):
+        return redirect("/login")
     return send_from_directory(".", "index.html")
 
 

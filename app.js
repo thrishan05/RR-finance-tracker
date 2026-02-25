@@ -89,6 +89,11 @@ async function refresh() {
   showToast("Data refreshed", "in");
 }
 
+async function doLogout() {
+  await fetch("/api/logout", { method: "POST" });
+  window.location.href = "/login";
+}
+
 async function loadCompanies() {
   const cos = await apiFetch("/api/companies");
   if (!cos) return;
