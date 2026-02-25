@@ -12,6 +12,7 @@ import os
 import time
 import datetime
 import threading
+import webbrowser
 import psycopg2
 import psycopg2.extras
 from flask import Flask, request, jsonify, send_from_directory, session, redirect
@@ -500,4 +501,6 @@ if __name__ == "__main__":
     print("    EXORA — Corporate Finance Tracker   ")
     print("  ══════════════════════════════════════")
     print("  Server   : http://localhost:5000\n")
+    # Launch browser automatically after a short delay
+    threading.Timer(1.5, lambda: webbrowser.open("http://127.0.0.1:5000")).start()
     app.run(debug=True, port=5000, use_reloader=False)
