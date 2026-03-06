@@ -196,6 +196,12 @@ def add_transaction():
     conn = get_db()
     try:
         with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+            # Save company name (ignore if duplicate) first to satisfy any foreign keys
+            cur.execute(
+                "INSERT INTO companies (name) VALUES (%s) ON CONFLICT (name) DO NOTHING",
+                (data["company"].strip(),)
+            )
+
             cur.execute("""
                 INSERT INTO transactions
                     (id, type, company, amount, category, reason, date, frequency, next_due)
@@ -213,12 +219,6 @@ def add_transaction():
                 data.get("next_due"),
             ))
             row = dict(cur.fetchone())
-
-            # Save company name (ignore if duplicate)
-            cur.execute(
-                "INSERT INTO companies (name) VALUES (%s) ON CONFLICT (name) DO NOTHING",
-                (data["company"].strip(),)
-            )
         conn.commit()
 
         # Serialize for JSON
@@ -274,6 +274,12 @@ def update_transaction(tx_id):
     conn = get_db()
     try:
         with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+            if "company" in data:
+                cur.execute(
+                    "INSERT INTO companies (name) VALUES (%s) ON CONFLICT (name) DO NOTHING",
+                    (data["company"].strip(),)
+                )
+
             cur.execute(
                 f"UPDATE transactions SET {', '.join(sets)} WHERE id=%s RETURNING *",
                 params
