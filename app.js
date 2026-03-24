@@ -1,4 +1,4 @@
-/* ── Exora Expense Tracker — Frontend JS ───────────────────── */
+/* ── RR Expense Tracker — Frontend JS ───────────────────── */
 
 const API = "";  // same origin
 let allTxs = [];

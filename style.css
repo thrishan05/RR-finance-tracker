@@ -1,22 +1,22 @@
 /* ── RESET & BASE ─────────────────────────────────────────────── */
 :root {
-  --navy: #0d1b2a;
-  --navy2: #132235;
-  --navy3: #1a2e45;
-  --navy4: #213550;
-  --gold: #c9a84c;
-  --gold-l: #e0be7a;
-  --gold-d: rgba(201, 168, 76, 0.12);
-  --green: #2ecc8a;
-  --red: #e05c5c;
-  --blue: #78a9ff;
-  --text: #e8edf5;
-  --text2: #a8b8cc;
-  --text3: #5a7a99;
-  --border: rgba(201, 168, 76, 0.15);
-  --border2: rgba(255, 255, 255, 0.06);
-  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-  --shadow-s: 0 2px 12px rgba(0, 0, 0, 0.25);
+  --navy: #f0f4f8;
+  --navy2: #ffffff;
+  --navy3: #e8eef5;
+  --navy4: #e2e8f0;
+  --gold: #a6842a;
+  --gold-l: #c5a65c;
+  --gold-d: rgba(166, 132, 42, 0.08);
+  --green: #16a34a;
+  --red: #dc2626;
+  --blue: #2563eb;
+  --text: #0f172a;
+  --text2: #475569;
+  --text3: #64748b;
+  --border: rgba(166, 132, 42, 0.2);
+  --border2: rgba(0, 0, 0, 0.06);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --shadow-s: 0 4px 20px rgba(0, 0, 0, 0.04);
   --sidebar: 230px;
   --topbar: 60px;
   --radius: 10px;
@@ -29,7 +29,7 @@
 }
 
 body {
-  font-family: 'Jost', sans-serif;
+  font-family: 'Times New Roman', Times, serif;
   background: var(--navy);
   color: var(--text);
   min-height: 100vh;
@@ -44,8 +44,8 @@ body::before {
   z-index: 0;
   background: repeating-linear-gradient(135deg,
       transparent, transparent 40px,
-      rgba(255, 255, 255, 0.006) 40px,
-      rgba(255, 255, 255, 0.006) 41px);
+      rgba(0, 0, 0, 0.015) 40px,
+      rgba(0, 0, 0, 0.015) 41px);
 }
 
 .gold-bar {
@@ -126,8 +126,8 @@ body::before {
 }
 
 .brand-name-pixel {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 11px;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 24px;
   color: #aa44ff;
   text-shadow: 0 0 5px rgba(170, 68, 255, 0.8), 0 0 15px rgba(170, 68, 255, 0.4);
   letter-spacing: 1.5px;
@@ -179,7 +179,7 @@ body::before {
   border: none;
   border-radius: 7px;
   color: var(--text3);
-  font-family: 'Jost', sans-serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -189,7 +189,7 @@ body::before {
 }
 
 .nav-item:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(0, 0, 0, 0.03);
   color: var(--text2);
 }
 
@@ -252,7 +252,7 @@ body::before {
 }
 
 .topbar-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 18px;
   font-weight: 600;
 }
@@ -283,7 +283,7 @@ body::before {
   border-radius: 7px;
   padding: 7px 14px 7px 33px;
   color: var(--text);
-  font-family: 'Jost', sans-serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 13px;
   outline: none;
   width: 220px;
@@ -376,7 +376,7 @@ body::before {
 }
 
 .kpi-value {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 24px;
   font-weight: 600;
   line-height: 1;
@@ -446,7 +446,7 @@ body::before {
 }
 
 .card-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 15px;
   font-weight: 600;
 }
@@ -455,7 +455,7 @@ body::before {
   background: none;
   border: none;
   color: var(--gold);
-  font-family: 'Jost', sans-serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 12px;
   cursor: pointer;
   font-weight: 500;
@@ -493,7 +493,7 @@ body::before {
 }
 
 .recent-item:hover {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(0, 0, 0, 0.015);
 }
 
 .r-badge {
@@ -509,17 +509,17 @@ body::before {
 }
 
 .r-badge.in {
-  background: rgba(46, 204, 138, 0.15);
+  background: rgba(22, 163, 74, 0.1);
   color: var(--green);
 }
 
 .r-badge.out {
-  background: rgba(224, 92, 92, 0.15);
+  background: rgba(220, 38, 38, 0.1);
   color: var(--red);
 }
 
 .r-badge.auto {
-  background: rgba(120, 169, 255, 0.15);
+  background: rgba(37, 99, 235, 0.1);
   color: var(--blue);
 }
 
@@ -547,7 +547,7 @@ body::before {
 }
 
 .r-amt {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 15px;
   font-weight: 600;
   flex-shrink: 0;
@@ -628,7 +628,7 @@ body::before {
 }
 
 .form-card-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 18px;
   font-weight: 600;
 }
@@ -660,7 +660,7 @@ body::before {
   background: transparent;
   border: none;
   color: var(--text3);
-  font-family: 'Jost', sans-serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -671,19 +671,19 @@ body::before {
 }
 
 .ttab.active.tin {
-  background: rgba(46, 204, 138, 0.12);
+  background: rgba(22, 163, 74, 0.08);
   color: var(--green);
   border-bottom-color: var(--green);
 }
 
 .ttab.active.tout {
-  background: rgba(224, 92, 92, 0.12);
+  background: rgba(220, 38, 38, 0.08);
   color: var(--red);
   border-bottom-color: var(--red);
 }
 
 .ttab.active.tauto {
-  background: rgba(120, 169, 255, 0.12);
+  background: rgba(37, 99, 235, 0.08);
   color: var(--blue);
   border-bottom-color: var(--blue);
 }
@@ -725,7 +725,7 @@ body::before {
   border-radius: 7px;
   padding: 11px 14px;
   color: var(--text);
-  font-family: 'Jost', sans-serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 14px;
   outline: none;
   transition: border-color 0.25s, box-shadow 0.25s;
@@ -736,7 +736,7 @@ body::before {
 .field select:focus,
 .field textarea:focus {
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1);
+  box-shadow: 0 0 0 3px rgba(166, 132, 42, 0.1);
 }
 
 .field select option {
@@ -750,7 +750,7 @@ body::before {
 }
 
 .field input[type="date"]::-webkit-calendar-picker-indicator {
-  filter: invert(0.6);
+  filter: invert(0);
   cursor: pointer;
 }
 
@@ -807,7 +807,7 @@ body::before {
   color: var(--navy);
   border: none;
   border-radius: 7px;
-  font-family: 'Jost', sans-serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -817,7 +817,7 @@ body::before {
 }
 
 .btn-gold:hover {
-  box-shadow: 0 6px 22px rgba(201, 168, 76, 0.3);
+  box-shadow: 0 6px 22px rgba(166, 132, 42, 0.3);
   transform: translateY(-1px);
 }
 
@@ -837,7 +837,7 @@ body::before {
   color: var(--text2);
   border: 1px solid var(--border2);
   border-radius: 7px;
-  font-family: 'Jost', sans-serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -851,11 +851,11 @@ body::before {
 
 .btn-danger {
   padding: 12px 22px;
-  background: rgba(224, 92, 92, 0.15);
+  background: rgba(220, 38, 38, 0.08);
   color: var(--red);
-  border: 1px solid rgba(224, 92, 92, 0.3);
+  border: 1px solid rgba(220, 38, 38, 0.2);
   border-radius: 7px;
-  font-family: 'Jost', sans-serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -863,7 +863,7 @@ body::before {
 }
 
 .btn-danger:hover {
-  background: rgba(224, 92, 92, 0.25);
+  background: rgba(220, 38, 38, 0.15);
 }
 
 /* ── LEDGER TABLE ────────────────────────────────────────────── */
@@ -891,7 +891,7 @@ body::before {
   border: none;
   background: transparent;
   color: var(--text3);
-  font-family: 'Jost', sans-serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 1px;
@@ -911,7 +911,7 @@ body::before {
   border-radius: 7px;
   padding: 8px 14px;
   color: var(--text2);
-  font-family: 'Jost', sans-serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 12px;
   outline: none;
   cursor: pointer;
@@ -926,12 +926,12 @@ body::before {
 }
 
 .table-card.blue-border {
-  border-color: rgba(120, 169, 255, 0.2);
+  border-color: rgba(37, 99, 235, 0.15);
 }
 
 .blue-border .table-head {
-  background: rgba(120, 169, 255, 0.06);
-  border-bottom-color: rgba(120, 169, 255, 0.12);
+  background: rgba(37, 99, 235, 0.04);
+  border-bottom-color: rgba(37, 99, 235, 0.1);
 }
 
 .table-head {
@@ -989,7 +989,7 @@ body::before {
 }
 
 .tx-row:hover {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(0, 0, 0, 0.015);
 }
 
 .tx-badge {
@@ -1004,17 +1004,17 @@ body::before {
 }
 
 .tx-badge.in {
-  background: rgba(46, 204, 138, 0.15);
+  background: rgba(22, 163, 74, 0.1);
   color: var(--green);
 }
 
 .tx-badge.out {
-  background: rgba(224, 92, 92, 0.15);
+  background: rgba(220, 38, 38, 0.1);
   color: var(--red);
 }
 
 .tx-badge.auto {
-  background: rgba(120, 169, 255, 0.15);
+  background: rgba(37, 99, 235, 0.1);
   color: var(--blue);
 }
 
@@ -1082,7 +1082,7 @@ body::before {
 }
 
 .tx-amt {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 15px;
   font-weight: 600;
   text-align: right;
@@ -1142,7 +1142,7 @@ body::before {
 }
 
 .empty-head {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 16px;
   color: var(--text2);
   margin-bottom: 7px;
@@ -1165,7 +1165,7 @@ body::before {
 .autopay-intro-icon {
   width: 48px;
   height: 48px;
-  border: 1.5px solid rgba(120, 169, 255, 0.4);
+  border: 1.5px solid rgba(37, 99, 235, 0.25);
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -1175,7 +1175,7 @@ body::before {
 }
 
 .autopay-intro-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 18px;
   font-weight: 600;
   color: var(--blue);
@@ -1210,7 +1210,7 @@ body::before {
 .auto-summary {
   margin-top: 20px;
   background: var(--navy2);
-  border: 1px solid rgba(120, 169, 255, 0.15);
+  border: 1px solid rgba(37, 99, 235, 0.1);
   border-radius: var(--radius);
   padding: 18px 22px;
   display: flex;
@@ -1228,7 +1228,7 @@ body::before {
 }
 
 .auto-sum-val {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 20px;
   font-weight: 600;
   color: var(--blue);
@@ -1238,7 +1238,7 @@ body::before {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(15, 23, 42, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1257,7 +1257,7 @@ body::before {
 }
 
 .modal-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 18px;
   margin-bottom: 12px;
 }
@@ -1282,7 +1282,7 @@ body::before {
   bottom: 26px;
   right: 26px;
   z-index: 999;
-  background: var(--navy3);
+  background: var(--navy2);
   border: 1px solid var(--border);
   border-left: 3px solid var(--gold);
   border-radius: 8px;

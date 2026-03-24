@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Exora — Corporate Finance Tracker</title>
+  <title>RR — Corporate Finance Tracker</title>
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Jost:wght@300;400;500;600;700&family=Press+Start+2P&display=swap"
     rel="stylesheet">
@@ -60,7 +60,7 @@
           </div>
         </div>
         <div>
-          <div class="brand-name-pixel" style="margin-top:2px;">EXORA</div>
+          <div class="brand-name-pixel" style="margin-top:2px;">RR</div>
           <div class="brand-sub">Finance Tracker</div>
         </div>
       </div>
@@ -162,7 +162,7 @@
           <div class="form-card">
             <div class="form-card-head">
               <div class="form-card-title">New Transaction</div>
-              <div class="form-card-sub">Record financial activity for Exora</div>
+              <div class="form-card-sub">Record financial activity for RR</div>
             </div>
 
             <div class="form-body">
@@ -176,7 +176,7 @@
               <div class="form-row two">
                 <div class="field">
                   <label>Company / Entity <span class="req">*</span></label>
-                  <input type="text" id="fCo" placeholder="e.g. Exora Holdings, Client ABC" list="coList" />
+                  <input type="text" id="fCo" placeholder="e.g. RR Holdings, Client ABC" list="coList" />
                   <datalist id="coList"></datalist>
                 </div>
                 <div class="field">
@@ -191,47 +191,7 @@
               <div class="form-row two">
                 <div class="field">
                   <label>Category</label>
-                  <select id="fCat">
-                    <option value="">Select category...</option>
-                    <optgroup label="Business Operations">
-                      <option>Office &amp; Rent</option>
-                      <option>Utilities</option>
-                      <option>Insurance</option>
-                      <option>Legal &amp; Compliance</option>
-                      <option>Miscellaneous Operations</option>
-                    </optgroup>
-                    <optgroup label="Employee Salaries">
-                      <option>Full-Time Salary</option>
-                      <option>Contractor / Freelance</option>
-                      <option>Bonus &amp; Commission</option>
-                      <option>Benefits &amp; Allowances</option>
-                    </optgroup>
-                    <optgroup label="Client Payments">
-                      <option>Client Invoice Received</option>
-                      <option>Project Milestone</option>
-                      <option>Retainer</option>
-                      <option>Advance Payment</option>
-                    </optgroup>
-                    <optgroup label="Project Costs">
-                      <option>Project Materials</option>
-                      <option>Subcontractor</option>
-                      <option>Project Software</option>
-                      <option>Project Travel</option>
-                    </optgroup>
-                    <optgroup label="Auto Pay">
-                      <option>Software Subscription</option>
-                      <option>Cloud Services</option>
-                      <option>Loan / EMI</option>
-                      <option>Recurring Vendor</option>
-                      <option>Platform Fee</option>
-                    </optgroup>
-                    <optgroup label="Other">
-                      <option>Tax</option>
-                      <option>Investment</option>
-                      <option>Refund</option>
-                      <option>Other</option>
-                    </optgroup>
-                  </select>
+                  <input type="text" id="fCat" placeholder="e.g. Office & Rent, Salary, etc." />
                 </div>
                 <div class="field">
                   <label>Date</label>
@@ -314,7 +274,7 @@
           <div class="autopay-intro-icon">↻</div>
           <div>
             <div class="autopay-intro-title">Recurring Auto Payments</div>
-            <div class="autopay-intro-sub">All scheduled recurring transactions for Exora</div>
+            <div class="autopay-intro-sub">All scheduled recurring transactions for RR</div>
           </div>
           <button class="btn-gold" style="margin-left:auto" onclick="processAutopayNow()" id="processBtn">
             ↻ Process Now

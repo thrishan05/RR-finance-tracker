@@ -1,5 +1,5 @@
 -- ============================================================
---  Exora Corporate Finance Tracker — PostgreSQL Setup Script
+--  RR Corporate Finance Tracker — PostgreSQL Setup Script
 --  Run this ONCE to set up your database from scratch.
 --
 --  How to run:
@@ -7,13 +7,13 @@
 -- ============================================================
 
 -- 1. Create the database
-CREATE DATABASE exora_db
+CREATE DATABASE rr_db
     ENCODING    'UTF8'
     LC_COLLATE  'en_US.UTF-8'
     LC_CTYPE    'en_US.UTF-8';
 
 -- Connect to it
-\c exora_db;
+\c rr_db;
 
 -- ── 2. Companies table ─────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS companies (
@@ -42,7 +42,7 @@ CREATE TABLE IF NOT EXISTS transactions (
     created_at  TIMESTAMP      DEFAULT NOW()
 );
 
-COMMENT ON TABLE  transactions          IS 'All financial transactions for Exora';
+COMMENT ON TABLE  transactions          IS 'All financial transactions for RR';
 COMMENT ON COLUMN transactions.type     IS 'in=money received, out=money spent, auto=recurring payment';
 COMMENT ON COLUMN transactions.id       IS 'Unix timestamp in milliseconds (unique)';
 COMMENT ON COLUMN transactions.frequency IS 'Only used when type=auto';
@@ -56,7 +56,7 @@ CREATE INDEX idx_tx_created  ON transactions(created_at DESC);
 
 -- ── 5. Optional: seed a few sample rows ───────────────────────
 INSERT INTO companies (name) VALUES
-    ('Exora Holdings'),
+    ('RR Holdings'),
     ('AWS Cloud'),
     ('GitHub Enterprise'),
     ('Client Alpha Ltd'),
@@ -72,5 +72,5 @@ INSERT INTO transactions (id, type, company, amount, category, reason, date, fre
     (1740000000005, 'auto', 'AWS Cloud',           200.00, 'Cloud Services',        'Recurring cloud storage plan',   '2026-02-01', 'Monthly', '2026-03-01');
 
 -- Done
-SELECT 'Exora DB setup complete!' AS status;
+SELECT 'RR DB setup complete!' AS status;
 SELECT type, COUNT(*) AS count, SUM(amount) AS total FROM transactions GROUP BY type;

@@ -1,4 +1,4 @@
-# Exora Corporate Expense Tracker
+# RR Corporate Expense Tracker
 ### Flask + PostgreSQL + HTML/CSS/JS
 
 ---
@@ -39,7 +39,7 @@ psql -U postgres
 ```
 Then inside psql:
 ```sql
-CREATE DATABASE exora_db;
+CREATE DATABASE rr_db;
 \q
 ```
 
@@ -58,7 +58,7 @@ Open app.py and find DB_CONFIG near the top:
 DB_CONFIG = {
     "host":     "localhost",
     "port":     "5432",
-    "dbname":   "exora_db",
+    "dbname":   "rr_db",
     "user":     "postgres",
     "password": "YOUR_PASSWORD_HERE",   # change this
 }
@@ -87,7 +87,7 @@ Open browser at: http://localhost:5000
 ## Project Structure
 
 ```
-exora-app/
+rr-app/
 ├── app.py           Flask backend + PostgreSQL
 ├── setup_db.sql     Run once to create tables + seed data
 ├── requirements.txt Python dependencies
@@ -138,7 +138,7 @@ exora-app/
 
 **"password authentication failed"** — wrong password in DB_CONFIG
 
-**"database does not exist"** — run CREATE DATABASE exora_db; in psql
+**"database does not exist"** — run CREATE DATABASE rr_db; in psql
 
 **"connection refused"** — PostgreSQL is not running, start it first
 

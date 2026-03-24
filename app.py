@@ -1,9 +1,9 @@
 """
-Exora Corporate Expense Tracker — Flask + PostgreSQL Backend
+RR Corporate Expense Tracker — Flask + PostgreSQL Backend
 ============================================================
 Setup:
     1. pip install flask psycopg2-binary
-    2. Create database: createdb exora_db
+    2. Create database: createdb rr_db
     3. Edit DB_CONFIG below (or set environment variables)
     4. python app.py
 """
@@ -32,7 +32,7 @@ def add_header(r):
 # Admin credentials (set via env vars in production)
 
 ADMIN_USER = os.getenv("ADMIN_USERNAME", "admin")
-ADMIN_PASS = os.getenv("ADMIN_PASSWORD", "Exora@2026")
+ADMIN_PASS = os.getenv("ADMIN_PASSWORD", "RR@2026")
 
 # ── Database Config ────────────────────────────────────────────
 DATABASE_URL = os.getenv("DATABASE_URL")   # Render provides this automatically
@@ -41,7 +41,7 @@ DATABASE_URL = os.getenv("DATABASE_URL")   # Render provides this automatically
 DB_CONFIG = {
     "host":     os.getenv("DB_HOST",     "localhost"),
     "port":     os.getenv("DB_PORT",     "5432"),
-    "dbname":   os.getenv("DB_NAME",     "exora_db"),
+    "dbname":   os.getenv("DB_NAME",     "rr_db"),
     "user":     os.getenv("DB_USER",     "postgres"),
     "password": os.getenv("DB_PASSWORD", "Thrishan@05"),
 }
@@ -512,7 +512,7 @@ if not os.environ.get("SCHEDULER_STARTED"):
 # ── Local dev entry point ─────────────────────────────────
 if __name__ == "__main__":
     print("\n  ══════════════════════════════════════")
-    print("    EXORA — Corporate Finance Tracker   ")
+    print("    RR — Corporate Finance Tracker   ")
     print("  ══════════════════════════════════════")
     print("  Server   : http://localhost:5000\n")
     # Launch browser automatically after a short delay
